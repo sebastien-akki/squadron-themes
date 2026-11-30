@@ -46,18 +46,13 @@ const THEMES = {
   'theme-noel': {
     name: { en: 'Christmas theme 🎅', fr: 'Thème Noël 🎅' },
     description: {
-      en: 'Christmas colors, snow falling over Squadron, and a Snow panel where flakes and little Santas fall. Pick it in Settings › Theme.',
-      fr: 'Les couleurs de Noël, de la neige qui tombe sur Squadron, et un panneau Neige où tombent des flocons et des petits pères Noël. Choisissez-le dans Réglages › Thème.',
+      en: 'Christmas colors, with snow falling over Squadron and a little Santa now and then. Pick it in Settings › Theme.',
+      fr: 'Les couleurs de Noël, avec de la neige qui tombe sur Squadron et de temps en temps un petit père Noël. Choisissez-le dans Réglages › Thème.',
     },
-    version: '0.2.0',
+    version: '0.3.0',
     squadron: '>=0.69.0',
     logo: 'santa.svg',
     contributes: {
-      items: [
-        { slot: 'agent.tools', id: 'snow', label: { en: 'Snow ❄️', fr: 'Neige ❄️' }, hint: { en: 'Let snow and little Santas fall 🎅', fr: 'Faire tomber la neige et les petits pères Noël 🎅' }, icon: 'logo', action: { 'panel.open': 'snow' } },
-        { slot: 'agent.menu', id: 'snow-menu', label: { en: '🎅 Let it snow ❄️', fr: '🎅 Faire neiger ❄️' }, icon: 'logo', action: { 'panel.open': 'snow' } },
-      ],
-      panels: [{ id: 'snow', title: { en: '❄️ Snow ❄️', fr: '❄️ Neige ❄️' }, page: 'snow.html' }],
       overlay: { page: 'overlay.html' },
       settings: {
         options: [
@@ -82,18 +77,13 @@ const THEMES = {
   'theme-matrix': {
     name: 'Matrix',
     description: {
-      en: 'Phosphor green on black, green code raining over Squadron, and a Digital rain panel. Pick it in Settings › Theme.',
-      fr: 'Du vert phosphore sur fond noir, une pluie de code verte sur Squadron, et un panneau Pluie de code. Choisissez-le dans Réglages › Thème.',
+      en: 'Phosphor green on black, with green code raining over Squadron. Pick it in Settings › Theme.',
+      fr: 'Du vert phosphore sur fond noir, avec une pluie de code verte sur Squadron. Choisissez-le dans Réglages › Thème.',
     },
-    version: '0.2.0',
+    version: '0.3.0',
     squadron: '>=0.69.0',
     logo: 'matrix.svg',
     contributes: {
-      items: [
-        { slot: 'agent.tools', id: 'rain', label: { en: 'Digital rain', fr: 'Pluie de code' }, hint: { en: 'Let green code rain down', fr: 'Faire tomber la pluie de code verte' }, icon: 'logo', action: { 'panel.open': 'rain' } },
-        { slot: 'agent.menu', id: 'rain-menu', label: { en: 'Enter the Matrix', fr: 'Entrer dans la Matrice' }, icon: 'logo', action: { 'panel.open': 'rain' } },
-      ],
-      panels: [{ id: 'rain', title: { en: 'Digital rain', fr: 'Pluie de code' }, page: 'rain.html' }],
       overlay: { page: 'overlay.html' },
       settings: {
         options: [
