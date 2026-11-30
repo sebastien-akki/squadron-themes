@@ -1,6 +1,6 @@
 {
   "id": "theme-noel",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "api": 1,
   "squadron": ">=0.69.0",
   "name": {
@@ -8,51 +8,11 @@
     "fr": "Thème Noël 🎅"
   },
   "description": {
-    "en": "Christmas colors, snow falling over Squadron, and a Snow panel where flakes and little Santas fall. Pick it in Settings › Theme.",
-    "fr": "Les couleurs de Noël, de la neige qui tombe sur Squadron, et un panneau Neige où tombent des flocons et des petits pères Noël. Choisissez-le dans Réglages › Thème."
+    "en": "Christmas colors, with snow falling over Squadron and a little Santa now and then. Pick it in Settings › Theme.",
+    "fr": "Les couleurs de Noël, avec de la neige qui tombe sur Squadron et de temps en temps un petit père Noël. Choisissez-le dans Réglages › Thème."
   },
   "logo": "santa.svg",
   "contributes": {
-    "items": [
-      {
-        "slot": "agent.tools",
-        "id": "snow",
-        "label": {
-          "en": "Snow ❄️",
-          "fr": "Neige ❄️"
-        },
-        "hint": {
-          "en": "Let snow and little Santas fall 🎅",
-          "fr": "Faire tomber la neige et les petits pères Noël 🎅"
-        },
-        "icon": "logo",
-        "action": {
-          "panel.open": "snow"
-        }
-      },
-      {
-        "slot": "agent.menu",
-        "id": "snow-menu",
-        "label": {
-          "en": "🎅 Let it snow ❄️",
-          "fr": "🎅 Faire neiger ❄️"
-        },
-        "icon": "logo",
-        "action": {
-          "panel.open": "snow"
-        }
-      }
-    ],
-    "panels": [
-      {
-        "id": "snow",
-        "title": {
-          "en": "❄️ Snow ❄️",
-          "fr": "❄️ Neige ❄️"
-        },
-        "page": "snow.html"
-      }
-    ],
     "overlay": {
       "page": "overlay.html"
     },

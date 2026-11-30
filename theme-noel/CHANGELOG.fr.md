@@ -1,3 +1,7 @@
+## 0.3.0 · 2026-11-30
+
+- Le bouton Neige, son entrée du menu ⋯ et son panneau sont retirés : la neige tombe maintenant sur Squadron lui-même, et l’option Neige sur Squadron choisit où.
+
 ## 0.2.0 · 2026-11-30
 
 - La neige tombe maintenant sur Squadron lui-même, avec de temps en temps un petit père Noël, quand le thème est choisi. L’option Neige sur Squadron du thème la limite au bandeau ou l’arrête, et elle s’arrête quand votre système demande moins d’animations. Demande Squadron 0.69.0.
