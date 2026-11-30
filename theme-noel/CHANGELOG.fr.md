@@ -1,3 +1,7 @@
+## 0.2.0 · 2026-11-30
+
+- La neige tombe maintenant sur Squadron lui-même, avec de temps en temps un petit père Noël, quand le thème est choisi. L’option Neige sur Squadron du thème la limite au bandeau ou l’arrête, et elle s’arrête quand votre système demande moins d’animations. Demande Squadron 0.69.0.
+
 ## 0.1.1 · 2026-11-27
 
 - La description indique maintenant de choisir le thème dans Réglages › Thème : depuis Squadron 0.68.0, plusieurs thèmes peuvent rester actifs et ce réglage choisit celui qui s’applique.

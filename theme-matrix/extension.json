@@ -1,15 +1,15 @@
 {
   "id": "theme-matrix",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "api": 1,
-  "squadron": ">=0.47.0",
+  "squadron": ">=0.69.0",
   "name": {
     "en": "Matrix theme",
     "fr": "Thème Matrix"
   },
   "description": {
-    "en": "Phosphor green on black, and a Digital rain panel where green code falls. Pick it in Settings › Theme.",
-    "fr": "Du vert phosphore sur fond noir, et un panneau Pluie de code où tombent des caractères verts. Choisissez-le dans Réglages › Thème."
+    "en": "Phosphor green on black, green code raining over Squadron, and a Digital rain panel. Pick it in Settings › Theme.",
+    "fr": "Du vert phosphore sur fond noir, une pluie de code verte sur Squadron, et un panneau Pluie de code. Choisissez-le dans Réglages › Thème."
   },
   "logo": "matrix.svg",
   "contributes": {
@@ -53,6 +53,49 @@
         "page": "rain.html"
       }
     ],
+    "overlay": {
+      "page": "overlay.html"
+    },
+    "settings": {
+      "options": [
+        {
+          "id": "rain",
+          "kind": "select",
+          "default": "header",
+          "label": {
+            "en": "Digital rain over Squadron",
+            "fr": "Pluie de code sur Squadron"
+          },
+          "hint": {
+            "en": "Where green code falls while this theme is picked. It stops when your system asks for less motion.",
+            "fr": "Là où tombe le code vert quand ce thème est choisi. Elle s’arrête quand votre système demande moins d’animations."
+          },
+          "choices": [
+            {
+              "value": "header",
+              "label": {
+                "en": "Header only",
+                "fr": "Le bandeau seulement"
+              }
+            },
+            {
+              "value": "window",
+              "label": {
+                "en": "Whole window, faint",
+                "fr": "Toute la fenêtre, en discret"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "None",
+                "fr": "Aucune"
+              }
+            }
+          ]
+        }
+      ]
+    },
     "theme": {
       "bg-app": "#000000",
       "bg-sidebar": "#020703",

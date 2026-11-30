@@ -46,9 +46,11 @@ const THEMES = {
   'theme-noel': {
     name: { en: 'Christmas theme 🎅', fr: 'Thème Noël 🎅' },
     description: {
-      en: 'Christmas colors, and a Snow panel where flakes and little Santas fall. Pick it in Settings › Theme.',
-      fr: 'Les couleurs de Noël, et un panneau Neige où tombent des flocons et des petits pères Noël. Choisissez-le dans Réglages › Thème.',
+      en: 'Christmas colors, snow falling over Squadron, and a Snow panel where flakes and little Santas fall. Pick it in Settings › Theme.',
+      fr: 'Les couleurs de Noël, de la neige qui tombe sur Squadron, et un panneau Neige où tombent des flocons et des petits pères Noël. Choisissez-le dans Réglages › Thème.',
     },
+    version: '0.2.0',
+    squadron: '>=0.69.0',
     logo: 'santa.svg',
     contributes: {
       items: [
@@ -56,6 +58,21 @@ const THEMES = {
         { slot: 'agent.menu', id: 'snow-menu', label: { en: '🎅 Let it snow ❄️', fr: '🎅 Faire neiger ❄️' }, icon: 'logo', action: { 'panel.open': 'snow' } },
       ],
       panels: [{ id: 'snow', title: { en: '❄️ Snow ❄️', fr: '❄️ Neige ❄️' }, page: 'snow.html' }],
+      overlay: { page: 'overlay.html' },
+      settings: {
+        options: [
+          {
+            id: 'snow', kind: 'select', default: 'window',
+            label: { en: 'Snow over Squadron', fr: 'Neige sur Squadron' },
+            hint: { en: 'Where snow falls while this theme is picked. It stops when your system asks for less motion.', fr: 'Là où tombe la neige quand ce thème est choisi. Elle s’arrête quand votre système demande moins d’animations.' },
+            choices: [
+              { value: 'window', label: { en: 'Whole window', fr: 'Toute la fenêtre' } },
+              { value: 'header', label: { en: 'Header only', fr: 'Le bandeau seulement' } },
+              { value: 'off', label: { en: 'None', fr: 'Aucune' } },
+            ],
+          },
+        ],
+      },
     },
     app: '#0d1712', side: '#112019', main: '#14261d', s1: '#1a3024', s2: '#20382b', s3: '#284434', s4: '#30503e', s5: '#3b5f4a',
     border: '#21392c', strong: '#3a5a47', text: '#eee8d8', bright: '#fffaf0', muted: '#b4bba8',
@@ -65,9 +82,11 @@ const THEMES = {
   'theme-matrix': {
     name: 'Matrix',
     description: {
-      en: 'Phosphor green on black, and a Digital rain panel where green code falls. Pick it in Settings › Theme.',
-      fr: 'Du vert phosphore sur fond noir, et un panneau Pluie de code où tombent des caractères verts. Choisissez-le dans Réglages › Thème.',
+      en: 'Phosphor green on black, green code raining over Squadron, and a Digital rain panel. Pick it in Settings › Theme.',
+      fr: 'Du vert phosphore sur fond noir, une pluie de code verte sur Squadron, et un panneau Pluie de code. Choisissez-le dans Réglages › Thème.',
     },
+    version: '0.2.0',
+    squadron: '>=0.69.0',
     logo: 'matrix.svg',
     contributes: {
       items: [
@@ -75,6 +94,21 @@ const THEMES = {
         { slot: 'agent.menu', id: 'rain-menu', label: { en: 'Enter the Matrix', fr: 'Entrer dans la Matrice' }, icon: 'logo', action: { 'panel.open': 'rain' } },
       ],
       panels: [{ id: 'rain', title: { en: 'Digital rain', fr: 'Pluie de code' }, page: 'rain.html' }],
+      overlay: { page: 'overlay.html' },
+      settings: {
+        options: [
+          {
+            id: 'rain', kind: 'select', default: 'header',
+            label: { en: 'Digital rain over Squadron', fr: 'Pluie de code sur Squadron' },
+            hint: { en: 'Where green code falls while this theme is picked. It stops when your system asks for less motion.', fr: 'Là où tombe le code vert quand ce thème est choisi. Elle s’arrête quand votre système demande moins d’animations.' },
+            choices: [
+              { value: 'header', label: { en: 'Header only', fr: 'Le bandeau seulement' } },
+              { value: 'window', label: { en: 'Whole window, faint', fr: 'Toute la fenêtre, en discret' } },
+              { value: 'off', label: { en: 'None', fr: 'Aucune' } },
+            ],
+          },
+        ],
+      },
     },
     app: '#000000', side: '#020703', main: '#030a05', s1: '#08140b', s2: '#0c1c10', s3: '#122717', s4: '#18321e', s5: '#204027',
     border: '#0f2515', strong: '#1e4a29', text: '#b9f6c6', bright: '#e8ffee', muted: '#6dbb7e',
@@ -140,9 +174,9 @@ const logo = (v) =>
 
 const manifest = (id, t, theme) => ({
   id,
-  version: VERSION,
+  version: t.version ?? VERSION,
   api: 1,
-  squadron: '>=0.47.0',
+  squadron: t.squadron ?? '>=0.47.0',
   name: typeof t.name === 'string' ? { en: `${t.name} theme`, fr: `Thème ${t.name}` } : t.name,
   description: t.description ?? {
     en: `Recolors Squadron with a dark palette inspired by ${t.from.en}. Pick it in Settings › Theme.`,

@@ -10,8 +10,8 @@ Dark themes for Squadron: six inspired by PhpStorm and by popular JetBrains them
 | `theme-dracula` | Dracula |
 | `theme-one-dark` | One Dark |
 | `theme-nord` | Nord |
-| `theme-noel` | Christmas, with a Snow button that opens a panel where flakes and little Santas fall |
-| `theme-matrix` | The Matrix films, with a Digital rain button that opens a panel where green code falls |
+| `theme-noel` | Christmas, with snow falling over Squadron and a Snow button that opens a panel where flakes and little Santas fall |
+| `theme-matrix` | The Matrix films, with green code raining over the header and a Digital rain button that opens a panel where it falls |
 
 ## Use
 
@@ -23,7 +23,11 @@ Each theme keeps Squadron's color roles: the accent marks what waits for you (pe
 
 ## What it asks Squadron for
 
-Nothing: no WebAssembly, no program, no network. Each extension is an `extension.json` with `contributes.theme` and a logo. `theme-noel` and `theme-matrix` also have a toolbar button and its panel page, `snow.html` and `rain.html`: the snow and the code stay inside that panel, since an extension cannot draw over Squadron's interface.
+Nothing: no WebAssembly, no program, no network. Each extension is an `extension.json` with `contributes.theme` and a logo. `theme-noel` and `theme-matrix` also have:
+
+- a toolbar button and its panel page, `snow.html` and `rain.html`;
+- an `overlay.html` page that Squadron lays over its window while the theme is picked (`contributes.overlay`, Squadron 0.69.0 and later). It gets no clicks and Squadron removes it when the system asks for less motion;
+- an option on their extension page (Settings › Extensions) to choose where the snow or the code falls: the whole window, the header only, or nowhere. The snow covers the window by default, the code only the header.
 
 ## Change a theme
 
@@ -33,4 +37,4 @@ The palettes live in `build.mjs`: about twenty colors per theme, from which it d
 node build.mjs
 ```
 
-All themes share `VERSION` in `build.mjs`. Bump it, add a section to the `CHANGELOG.md` and `CHANGELOG.fr.md` of each theme, and publish each one with the tag `<id>/v<version>`.
+All themes share `VERSION` in `build.mjs`, unless a theme sets its own `version` (and `squadron`, the Squadron versions it needs). Bump it, add a section to the `CHANGELOG.md` and `CHANGELOG.fr.md` of each theme, and publish each one with the tag `<id>/v<version>`.

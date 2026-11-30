@@ -1,0 +1,112 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+  canvas { position: fixed; top: 0; left: 0; width: 100%; }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<script>
+  const HEADER = 54
+  const canvas = document.querySelector('canvas')
+  const ctx = canvas.getContext('2d')
+  const flakeImage = new Image()
+  flakeImage.src = 'flake.svg'
+  const santaImage = new Image()
+  santaImage.src = 'santa.svg'
+  const rand = (min, max) => min + Math.random() * (max - min)
+
+  let where = 'window'
+  let width = 0
+  let height = 0
+  let flakes = []
+  let santa = null
+  let santaAt = performance.now() + rand(8000, 20000)
+  let last = 0
+  let running = false
+
+  const flake = (anywhere) => {
+    const big = Math.random() < 0.2
+    return {
+      x: rand(0, width), y: anywhere ? rand(-20, height) : rand(-30, -8), big,
+      size: big ? rand(10, 18) : rand(1.2, 2.6), speed: big ? rand(16, 32) : rand(20, 48),
+      sway: rand(0.5, 1.3), swing: rand(6, 18), phase: rand(0, 6.3), spin: rand(-0.8, 0.8), alpha: rand(0.45, 0.85),
+    }
+  }
+
+  const resize = () => {
+    width = innerWidth
+    height = where === 'header' ? Math.min(HEADER, innerHeight) : innerHeight
+    canvas.width = width * devicePixelRatio
+    canvas.height = height * devicePixelRatio
+    canvas.style.height = `${height}px`
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0)
+    ctx.fillStyle = '#ffffff'
+    const count = Math.round(where === 'header' ? width / 28 : Math.min(180, (width * height) / 15000))
+    flakes = Array.from({ length: count }, () => flake(true))
+  }
+
+  const frame = (now) => {
+    const dt = Math.min((now - last) / 1000, 0.1)
+    last = now
+    ctx.clearRect(0, 0, width, height)
+    if (where === 'off') return (running = false)
+    for (const f of flakes) {
+      f.y += f.speed * dt
+      f.phase += f.sway * dt
+      if (f.y > height + 16) Object.assign(f, flake(false))
+      const x = f.x + Math.sin(f.phase) * f.swing
+      ctx.globalAlpha = f.alpha
+      if (f.big) {
+        ctx.save()
+        ctx.translate(x, f.y)
+        ctx.rotate(f.phase * f.spin)
+        ctx.drawImage(flakeImage, -f.size / 2, -f.size / 2, f.size, f.size)
+        ctx.restore()
+      } else {
+        ctx.beginPath()
+        ctx.arc(x, f.y, f.size, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+    if (where === 'window') {
+      if (!santa && now > santaAt) santa = { x: rand(0.05, 0.9) * width, y: -48, phase: rand(0, 6.3) }
+      if (santa) {
+        santa.y += 34 * dt
+        santa.phase += dt
+        ctx.globalAlpha = 0.9
+        ctx.save()
+        ctx.translate(santa.x + Math.sin(santa.phase) * 30, santa.y)
+        ctx.rotate(Math.sin(santa.phase * 1.4) * 0.25)
+        ctx.drawImage(santaImage, -20, -20, 40, 40)
+        ctx.restore()
+        if (santa.y > height + 48) {
+          santa = null
+          santaAt = now + rand(40000, 100000)
+        }
+      }
+    }
+    requestAnimationFrame(frame)
+  }
+
+  const start = () => {
+    if (running || where === 'off') return
+    running = true
+    last = performance.now()
+    requestAnimationFrame(frame)
+  }
+
+  squadron.options((values) => {
+    where = values.snow ?? 'window'
+    resize()
+    start()
+  })
+  addEventListener('resize', resize)
+  resize()
+  start()
+</script>
+</body>
+</html>

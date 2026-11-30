@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+  canvas { position: fixed; top: 0; left: 0; width: 100%; }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<script>
+  const GLYPHS = 'ｦｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789Z:.=*+-<>|'
+  const HEADER = 54
+  const SIZE = 14
+  // over the whole window the rain stays faint and sparse, so the conversation remains readable
+  const LOOK = { header: { peak: 0.5, rest: 6, tick: 90 }, window: { peak: 0.2, rest: 40, tick: 70 } }
+  const canvas = document.querySelector('canvas')
+  const ctx = canvas.getContext('2d')
+  const glyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
+
+  let where = 'header'
+  let width = 0
+  let height = 0
+  let rows = 0
+  let columns = []
+  let timer = 0
+
+  const drop = (column, first) => {
+    column.head = -1 - Math.floor(Math.random() * (first ? rows + LOOK[where].rest : LOOK[where].rest))
+    column.length = 6 + Math.floor(Math.random() * 18)
+    column.cells = []
+  }
+
+  const resize = () => {
+    width = innerWidth
+    height = where === 'header' ? Math.min(HEADER, innerHeight) : innerHeight
+    rows = Math.ceil(height / SIZE)
+    canvas.width = width * devicePixelRatio
+    canvas.height = height * devicePixelRatio
+    canvas.style.height = `${height}px`
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0)
+    ctx.font = `${SIZE}px monospace`
+    ctx.textBaseline = 'top'
+    columns = Array.from({ length: Math.ceil(width / SIZE) }, () => ({}))
+    if (where !== 'off') columns.forEach((column) => drop(column, true))
+  }
+
+  const tick = () => {
+    ctx.clearRect(0, 0, width, height)
+    const { peak } = LOOK[where]
+    columns.forEach((column, index) => {
+      column.head += 1
+      if (column.head >= 0) column.cells[column.head] = glyph()
+      for (let back = 0; back < column.length; back++) {
+        const row = column.head - back
+        if (row < 0 || row >= rows) continue
+        if (Math.random() < 0.03) column.cells[row] = glyph()
+        ctx.globalAlpha = back === 0 ? peak : peak * 0.75 * (1 - back / column.length)
+        ctx.fillStyle = back === 0 ? '#e8ffee' : '#00ff41'
+        ctx.fillText(column.cells[row], index * SIZE, row * SIZE)
+      }
+      if (column.head - column.length >= rows) drop(column, false)
+    })
+  }
+
+  const run = () => {
+    clearInterval(timer)
+    resize()
+    if (where !== 'off') timer = setInterval(tick, LOOK[where].tick)
+  }
+
+  squadron.options((values) => {
+    where = values.rain ?? 'header'
+    run()
+  })
+  addEventListener('resize', resize)
+  run()
+</script>
+</body>
+</html>

@@ -1,15 +1,15 @@
 {
   "id": "theme-noel",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "api": 1,
-  "squadron": ">=0.47.0",
+  "squadron": ">=0.69.0",
   "name": {
     "en": "Christmas theme 🎅",
     "fr": "Thème Noël 🎅"
   },
   "description": {
-    "en": "Christmas colors, and a Snow panel where flakes and little Santas fall. Pick it in Settings › Theme.",
-    "fr": "Les couleurs de Noël, et un panneau Neige où tombent des flocons et des petits pères Noël. Choisissez-le dans Réglages › Thème."
+    "en": "Christmas colors, snow falling over Squadron, and a Snow panel where flakes and little Santas fall. Pick it in Settings › Theme.",
+    "fr": "Les couleurs de Noël, de la neige qui tombe sur Squadron, et un panneau Neige où tombent des flocons et des petits pères Noël. Choisissez-le dans Réglages › Thème."
   },
   "logo": "santa.svg",
   "contributes": {
@@ -53,6 +53,49 @@
         "page": "snow.html"
       }
     ],
+    "overlay": {
+      "page": "overlay.html"
+    },
+    "settings": {
+      "options": [
+        {
+          "id": "snow",
+          "kind": "select",
+          "default": "window",
+          "label": {
+            "en": "Snow over Squadron",
+            "fr": "Neige sur Squadron"
+          },
+          "hint": {
+            "en": "Where snow falls while this theme is picked. It stops when your system asks for less motion.",
+            "fr": "Là où tombe la neige quand ce thème est choisi. Elle s’arrête quand votre système demande moins d’animations."
+          },
+          "choices": [
+            {
+              "value": "window",
+              "label": {
+                "en": "Whole window",
+                "fr": "Toute la fenêtre"
+              }
+            },
+            {
+              "value": "header",
+              "label": {
+                "en": "Header only",
+                "fr": "Le bandeau seulement"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "None",
+                "fr": "Aucune"
+              }
+            }
+          ]
+        }
+      ]
+    },
     "theme": {
       "bg-app": "#0d1712",
       "bg-sidebar": "#112019",
