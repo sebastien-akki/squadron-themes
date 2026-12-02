@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+  /* one tile wider than the band and moved by exactly one tile, so the loop has no seam */
+  .belt {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: calc(100% + 720px);
+    height: 44px;
+    background: url(chocolates.svg) repeat-x 0 0 / 720px 44px;
+    opacity: 0.6;
+    animation: roll 48s linear infinite;
+  }
+  @keyframes roll { to { transform: translateX(-720px); } }
+</style>
+</head>
+<body>
+<div class="belt"></div>
+</body>
+</html>

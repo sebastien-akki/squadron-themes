@@ -104,6 +104,21 @@ const THEMES = {
     border: '#0f2515', strong: '#1e4a29', text: '#b9f6c6', bright: '#e8ffee', muted: '#6dbb7e',
     accent: '#00ff41', link: '#8af5a8', ok: '#3fd9c4', done: '#d6ffd9', err: '#ff4b4b', info: '#4f8cff', purple: '#c58cff',
   },
+  'theme-paphoua': {
+    name: { en: 'Paphoua theme 🍫', fr: 'Thème Paphoua 🍫' },
+    description: {
+      en: 'White and dark chocolate, with chocolates rolling through Squadron’s header, a nod to Alain Ducasse’s. Pick it in Settings › Theme.',
+      fr: 'Du blanc et du chocolat noir, avec des chocolats qui défilent dans le bandeau de Squadron, en clin d’œil à ceux d’Alain Ducasse. Choisissez-le dans Réglages › Thème.',
+    },
+    version: '0.1.0',
+    squadron: '>=0.70.0',
+    logo: 'bonbon.svg',
+    contributes: { overlay: { page: 'overlay.html', area: 'header', layer: 'behind' } },
+    light: true,
+    app: '#f4eee7', side: '#faf7f3', main: '#ffffff', s1: '#f8f4ef', s2: '#f2ece5', s3: '#e9e1d8', s4: '#dfd4c8', s5: '#cfc1b2',
+    border: '#e7ded4', strong: '#cdbdad', text: '#2a1a10', bright: '#170d07', muted: '#6b5546',
+    accent: '#8a4a22', link: '#8c6414', ok: '#2e7d5b', done: '#4a7a1e', err: '#b3261e', info: '#1f6fb2', purple: '#7b4fa8',
+  },
 }
 
 const VERSION = '0.1.1'
@@ -120,10 +135,12 @@ const contrast = (a, b) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
   return (hi + 0.05) / (lo + 0.05)
 }
-const inkOn = (a) => mix(a, '#000000', 0.84)
 
 function vars(p) {
   const a = p.accent
+  // a light theme derives its strong colors toward black and its inks toward white
+  const [lift, deep] = p.light ? ['#000000', '#ffffff'] : ['#ffffff', '#000000']
+  const inkOn = (c) => mix(c, deep, 0.84)
   const dashed = mix(p.strong, p.muted, 0.25)
   return {
     'bg-app': p.app, 'bg-sidebar': p.side, 'bg-main': p.main, 'bg-rail': mix(p.app, p.side, 0.5), 'bg-tabs': mix(p.main, p.s1, 0.35),
@@ -131,17 +148,17 @@ function vars(p) {
     menu: mix(p.s2, p.s3, 0.5), 'menu-hover': p.s4, overlay: rgba(p.app, 0.74),
     border: p.border, 'border-strong': p.strong, 'border-dashed': dashed, 'border-focus': mix(p.border, p.text, 0.45),
     text: p.text, 'text-strong': p.bright, 'text-2': mix(p.text, p.muted, 0.3), 'text-3': mix(p.text, p.muted, 0.45),
-    'text-muted': p.muted, 'text-dim': mix(p.muted, p.main, 0.1), 'text-faint': mix(p.muted, p.main, 0.5), ink: mix(p.main, '#000000', 0.3),
-    accent: a, 'accent-ink': inkOn(a), 'accent-soft': mix(a, '#ffffff', 0.55), 'accent-link': p.link,
-    'wait-bg': mix(p.main, a, 0.16), 'wait-border': mix(p.main, a, 0.55), 'wait-text': mix('#ffffff', a, 0.06), 'wait-text-2': mix('#ffffff', a, 0.2),
-    'wait-muted': mix('#ffffff', a, 0.4), 'wait-btn': mix(p.main, a, 0.3), 'wait-btn-text': mix('#ffffff', a, 0.2), 'wait-note': mix(p.main, a, 0.1),
+    'text-muted': p.muted, 'text-dim': mix(p.muted, p.main, 0.1), 'text-faint': mix(p.muted, p.main, 0.5), ink: mix(p.main, deep, 0.3),
+    accent: a, 'accent-ink': inkOn(a), 'accent-soft': mix(a, lift, 0.55), 'accent-link': p.link,
+    'wait-bg': mix(p.main, a, 0.16), 'wait-border': mix(p.main, a, 0.55), 'wait-text': mix(lift, a, 0.06), 'wait-text-2': mix(lift, a, 0.2),
+    'wait-muted': mix(lift, a, 0.4), 'wait-btn': mix(p.main, a, 0.3), 'wait-btn-text': mix(lift, a, 0.2), 'wait-note': mix(p.main, a, 0.1),
     option: mix(p.main, a, 0.2), 'option-on': mix(p.main, a, 0.32), 'option-off': mix(p.main, a, 0.12),
-    ok: p.ok, 'ok-text': mix(p.ok, '#ffffff', 0.35), 'ok-line': mix(p.ok, p.main, 0.3), 'ok-bg': rgba(p.ok, 0.1),
-    done: p.done, 'done-text': mix(p.done, '#ffffff', 0.3),
-    err: p.err, 'err-text': mix(p.err, '#ffffff', 0.35), 'err-muted': mix(p.err, '#ffffff', 0.5), 'err-bg': mix(p.main, p.err, 0.1),
+    ok: p.ok, 'ok-text': mix(p.ok, lift, 0.35), 'ok-line': mix(p.ok, p.main, 0.3), 'ok-bg': rgba(p.ok, 0.1),
+    done: p.done, 'done-text': mix(p.done, lift, 0.3),
+    err: p.err, 'err-text': mix(p.err, lift, 0.35), 'err-muted': mix(p.err, lift, 0.5), 'err-bg': mix(p.main, p.err, 0.1),
     'err-border': mix(p.main, p.err, 0.5), 'err-ink': inkOn(p.err), 'err-pre': mix(p.app, p.err, 0.04), 'del-bg': rgba(p.err, 0.1), 'del-line': mix(p.err, p.main, 0.35),
     background: p.info, 'background-line': mix(p.info, p.main, 0.35), 'background-bg': rgba(p.info, 0.12),
-    'remote-dot': p.info, 'remote-text': mix(p.info, '#ffffff', 0.4), merged: p.purple, 'merged-text': mix(p.purple, '#ffffff', 0.25),
+    'remote-dot': p.info, 'remote-text': mix(p.info, lift, 0.4), merged: p.purple, 'merged-text': mix(p.purple, lift, 0.25),
     'sub-running': p.ok, 'sub-waiting': a, 'sub-error': p.err, 'sub-done': mix(p.done, p.main, 0.25), 'sub-done-cell': mix(p.done, p.main, 0.5), 'sub-stopped': dashed,
   }
 }
