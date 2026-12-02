@@ -110,14 +110,16 @@ const THEMES = {
       en: 'White and dark chocolate, with chocolates rolling through Squadron’s header, a nod to Alain Ducasse’s. Pick it in Settings › Theme.',
       fr: 'Du blanc et du chocolat noir, avec des chocolats qui défilent dans le bandeau de Squadron, en clin d’œil à ceux d’Alain Ducasse. Choisissez-le dans Réglages › Thème.',
     },
-    version: '0.1.0',
+    version: '0.1.1',
     squadron: '>=0.70.0',
     logo: 'bonbon.svg',
     contributes: { overlay: { page: 'overlay.html', area: 'header', layer: 'behind' } },
     light: true,
-    app: '#f4eee7', side: '#faf7f3', main: '#ffffff', s1: '#f8f4ef', s2: '#f2ece5', s3: '#e9e1d8', s4: '#dfd4c8', s5: '#cfc1b2',
+    app: '#f4eee7', side: '#faf7f3', main: '#ffffff', s1: '#f8f4ef', s2: '#f2ece5', s3: '#e9e1d8', s4: '#8a6853', s5: '#cfc1b2',
     border: '#e7ded4', strong: '#cdbdad', text: '#2a1a10', bright: '#170d07', muted: '#6b5546',
     accent: '#8a4a22', link: '#8c6414', ok: '#2e7d5b', done: '#4a7a1e', err: '#b3261e', info: '#1f6fb2', purple: '#7b4fa8',
+    // surface-4 is milk chocolate for the icon buttons' fixed light icons; menus keep a light hover
+    override: { 'menu-hover': '#e4dace' },
   },
 }
 
@@ -167,11 +169,12 @@ const CHECKS = [
   ['text', 'bg-main', 7], ['text', 'bg-sidebar', 7], ['text-muted', 'bg-main', 4.5], ['text-dim', 'bg-main', 4.5], ['text-3', 'surface-2', 4.5],
   ['ink', 'text', 7], ['accent-ink', 'accent', 4.5], ['accent', 'bg-main', 3], ['accent-link', 'bg-main', 4.5],
   ['wait-text', 'wait-bg', 7], ['wait-muted', 'wait-bg', 4.5], ['wait-btn-text', 'wait-btn', 4.5], ['text', 'option-on', 4.5],
-  ['text', 'bg-tabs', 7], ['ink', 'ok', 4.5], ['ink', 'done', 4.5], ['ok-text', 'bg-main', 4.5], ['done-text', 'bg-main', 4.5], ['err-text', 'err-bg', 4.5], ['err-ink', 'err', 4.5], ['remote-text', 'bg-main', 4.5],
+  ['#e3d7cf', 'surface-4', 3], ['text', 'bg-tabs', 7], ['ink', 'ok', 4.5], ['ink', 'done', 4.5], ['ok-text', 'bg-main', 4.5], ['done-text', 'bg-main', 4.5], ['err-text', 'err-bg', 4.5], ['err-ink', 'err', 4.5], ['remote-text', 'bg-main', 4.5],
 ]
 
 function check(id, v) {
-  const failed = CHECKS.map(([fg, bg, min]) => [fg, bg, min, contrast(v[fg], v[bg])]).filter(([, , min, ratio]) => ratio < min)
+  // a hex instead of a name is a color Squadron hard-codes, such as the icons of its icon buttons
+  const failed = CHECKS.map(([fg, bg, min]) => [fg, bg, min, contrast(v[fg] ?? fg, v[bg])]).filter(([, , min, ratio]) => ratio < min)
   for (const [fg, bg, min, ratio] of failed) console.error(`${id}: --${fg} on --${bg} is ${ratio.toFixed(2)}, below ${min}`)
   return failed.length === 0
 }

@@ -1,6 +1,6 @@
 {
   "id": "theme-paphoua",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "api": 1,
   "squadron": ">=0.70.0",
   "name": {
@@ -27,10 +27,10 @@
       "surface-1": "#f8f4ef",
       "surface-2": "#f2ece5",
       "surface-3": "#e9e1d8",
-      "surface-4": "#dfd4c8",
+      "surface-4": "#8a6853",
       "surface-5": "#cfc1b2",
       "menu": "#eee7df",
-      "menu-hover": "#dfd4c8",
+      "menu-hover": "#e4dace",
       "overlay": "rgba(244, 238, 231, 0.74)",
       "border": "#e7ded4",
       "border-strong": "#cdbdad",
